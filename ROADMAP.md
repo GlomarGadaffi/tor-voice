@@ -16,7 +16,7 @@ something runnable. Nothing past M0 is worth building until M0 proves the premis
 
 Prove the whole architecture is possible. Verified on the live Tor network; see the
 runnable example at `crates/shroud-core/examples/m0_spike.rs`
-(`cargo run -p shroud-core --example m0_spike`) and the runtime write-up in `REVIEW.md`.
+(`cargo run -p shroud-core --example m0_spike`).
 
 - [x] `arti-client`: bootstrap a `TorClient`.
 - [x] `launch_onion_service` → obtain a `.onion` address at runtime.
@@ -34,7 +34,7 @@ runnable example at `crates/shroud-core/examples/m0_spike.rs`
 **Exit criterion (met):** bytes echo through a self-hosted onion with zero external
 processes.
 
-**M0 learnings (see `REVIEW.md`):** Tor streams have **no half-close** — an `END` cell
+**M0 learnings:** Tor streams have **no half-close** — an `END` cell
 closes both directions, and dropping an accepted stream sends `END/MISC`
 (`CloseStreamBehavior::default`), so close cleanly with read→write→**flush**→drop.
 Windows/static builds need `libsqlite3-sys` `bundled` (arti's transitive `rusqlite`).
@@ -55,8 +55,7 @@ Prove the real-time path without the network.
 ## M2 — Secure transport  *(in progress)*
 
 Prove the crypto layer in isolation. Core implemented in `shroud-core::transport`
-(+ `shroud-proto`); 20 unit tests pass (11 proto + 9 transport). See `REVIEW.md` "M2 secure
-transport" for the agency review and the must-fix-before-exit list.
+(+ `shroud-proto`); 20 unit tests pass (11 proto + 9 transport).
 
 - [x] `shroud-proto`: frame envelope + length-prefixed (de)serialization, unit-tested.
 - [x] `snow` Noise handshake (NNpsk0, documented) over any `AsyncRead+AsyncWrite` (tested over
