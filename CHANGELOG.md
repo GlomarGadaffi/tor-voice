@@ -13,6 +13,8 @@ versions before `v0.1.0` are milestone markers, not stable releases.
   tamper, replay/reorder, passphrase determinism, FrameTooLarge boundary, empty payload,
   short-message, async duplex). Reviewed by the security + code agents — see `REVIEW.md`.
 - `TransportError::Closed` (clean peer EOF) and `TrailingBytes` (one-frame-per-message guard).
+- `shroud-speak::proto`: frame type constants and a `FrameType` enum for the `PROTOCOL.md` table,
+  with a test that parses the table and fails if the two differ. Not yet used by the binary.
 
 ### Notes / deferred (must-fix before M2 exit)
 - Handshake/recv **timeouts + concurrency bounds** (belongs at the M3 accept layer; documented
